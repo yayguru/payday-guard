@@ -1,0 +1,60 @@
+# Payday Guard
+
+An agent that pays incoming invoices on its own, and stops the moment a check fails.
+
+It watches a mock inbox, checks every invoice against a payee allowlist and a daily cap, and pays on a local chain (or Celo Sepolia). Anything that does not pass is blocked and written to an audit log. A single `kill` command, or the button on the status page, halts every further payment.
+
+This is new code, written after the Agentware kickoff on 27 Nov 2026, 19:00 Madrid, for the 72-hour build that closes 30 Nov 2026, 19:00 Madrid.
+
+## What a judge should see in 15 minutes
+
+You need Node 20+ and [Foundry](https://book.getfoundry.sh/getting-started/installation) (`forge` and `anvil` on your `PATH`).
+
+```bash
+git clone https://github.com/yayguru/payday-guard.git
+cd payday-guard
+npm install
+cp .env.example .env && chmod 600 .env
+npm test
+./scripts/demo.sh
+```
+
+The demo script starts Anvil, deploys the contracts, runs the agent against the sample inbox, arms the kill switch, and leaves a status page at [http://127.0.0.1:8787](http://127.0.0.1:8787).
+
+Expected decisions on the first tick:
+
+| Invoice | Result | Why |
+| --- | --- | --- |
+| `inv-101` $12 to Alice Cleaning | paid | Allowlisted, under both caps |
+| `inv-102` $18 to an unknown address | blocked | Payee is not on the allowlist |
+| `inv-103` $80 to Alice | blocked | Over the $50 per-payment cap |
+| `inv-105` $45 to Carlos | blocked | $12 + $45 would break the $50 daily cap |
+
+The script then arms the kill switch and drops `inv-106` ($8 to Alice). The next tick blocks it because the switch is on.
+
+The keys in `.env.example` are Anvil's well-known dev accounts. They are not used on any public network from this repository.
+
+## How it is layered
+
+1. **Agent policy** (`agent/policy.js`) decides first and fails closed. It is covered by unit tests and does not talk to the chain.
+2. **PaydayGuard.sol** re-checks the same rules on-chain: allowlist, per-payment cap, daily cap, invoice-id idempotency, and the kill switch. The agent key can pay or kill. Only the owner can resume, change the allowlist, or change the caps.
+3. **Audit trail** is a JSONL file plus the status page. Every pay, block, and kill is appended.
+
+Simulation is the default (`BROADCAST=0`). The agent still writes the audit log, but it does not send transactions. `./scripts/demo.sh` sets `BROADCAST=1` against local Anvil only.
+
+## Commands
+
+```bash
+npm test          # agent policy tests + Foundry contract tests
+npm run tick      # process the inbox once
+npm run watch     # status page and a ticking loop
+npm run kill      # arm the kill switch (local file, and the chain if BROADCAST=1)
+```
+
+## Celo Sepolia
+
+The same contracts and agent run on Celo Sepolia (chain id `11142220`, RPC `https://forno.celo-sepolia.celo-testnet.org`) once a deployer address is funded. See [SUBMIT.md](SUBMIT.md). There is no mainnet path in this repo.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

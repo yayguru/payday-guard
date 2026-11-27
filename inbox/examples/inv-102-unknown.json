@@ -1,0 +1,8 @@
+{
+  "id": "inv-102",
+  "payee": "0x9999999999999999999999999999999999999999",
+  "amount": "18.00",
+  "currency": "mUSD",
+  "due": "2026-11-28",
+  "memo": "Unregistered vendor"
+}

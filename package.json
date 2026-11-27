@@ -1,0 +1,23 @@
+{
+  "name": "payday-guard",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "An invoice-paying agent that stops when the allowlist, the caps, or the kill switch say so.",
+  "scripts": {
+    "test": "node --test agent/test/*.test.js && forge test",
+    "test:agent": "node --test agent/test/*.test.js",
+    "test:forge": "forge test",
+    "tick": "node agent/tick.js",
+    "watch": "node agent/server.js",
+    "kill": "node agent/kill.js",
+    "demo": "bash scripts/demo.sh"
+  },
+  "dependencies": {
+    "viem": "^2.21.54"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

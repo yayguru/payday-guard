@@ -1,0 +1,76 @@
+# Agentware submission — Payday Guard
+
+Window: 27 Nov 2026 19:00 → 30 Nov 2026 19:00 Madrid. New code only.
+Registration (OPDE, free): https://tally.so/r/zEjvlg
+Discord: https://discord.gg/xfYPDZYqeh
+
+## Links (fill as they land)
+
+- Repo: https://github.com/yayguru/payday-guard
+- Demo (local): http://127.0.0.1:8787 after `./scripts/demo.sh`
+- Public demo URL: _not deployed yet_
+- Celo Sepolia tx / contract: _not deployed yet — needs faucet funds_
+- Video: _not recorded yet_
+- License: MIT
+
+## One-liner
+
+Payday Guard reads incoming invoices, pays only allowlisted payees under a daily cap, and stops on a single kill command, with a public audit trail.
+
+## What it is
+
+A Life Admin agent for a small shop. A cron tick reads a mock invoice inbox. Policy and the PaydayGuard contract both check the payee allowlist, a per-payment cap, a daily cap, and invoice-id idempotency. Passing invoices are paid in mUSD on Anvil or Celo Sepolia. Failures are blocked and appended to `data/audit.jsonl` and the status page. `npm run kill` or the status-page button is the kill switch; only the owner can resume.
+
+## Tracks / scoring notes
+
+- Autonomy: the tick loop pays without a person in the loop.
+- Usefulness: a real life-admin job (pay the cleaners, stop a bad invoice).
+- Reliability: fail-closed policy tests + on-chain re-checks + idempotency.
+- Engineering: two-layer policy, no secrets in git, 15-minute demo.
+- Demo: status page + sample inbox + kill switch.
+- Bonus: guardrails, live status, kill switch, JSONL + page audit trail.
+
+## Form fields (draft)
+
+- Project name: Payday Guard
+- Repo: https://github.com/yayguru/payday-guard
+- License: MIT
+- AGENT.md: present
+- Demo URL: local instructions in README, plus public URL once deployed
+- Video: to add
+- Team: OPDE / yayguru
+- Contact: as registered on Tally
+
+## Celo Sepolia deploy (blocked on funds)
+
+Generate a fresh owner/agent key pair locally, keep them in `.env` with `chmod 600`, and never paste the keys into chat.
+
+Then, after the owner address holds at least 0.05 CELO on Sepolia (and after any needed test stablecoin is minted by the deploy script's MockUSD):
+
+```bash
+# values stay in .env; this is the command only
+CHAIN_ID=11142220
+CHAIN_RPC_URL=https://forno.celo-sepolia.celo-testnet.org
+BROADCAST=1
+forge script script/Deploy.s.sol:Deploy --rpc-url $CHAIN_RPC_URL --broadcast --private-key "$OWNER_PRIVATE_KEY"
+```
+
+Faucet / help: check current Celo Sepolia faucet docs, or ask in the Agentware Discord. Do not use Anvil's well-known keys on Sepolia or any public network.
+
+## Demo script (for a later video, English)
+
+1. Run `./scripts/demo.sh` and open the status page. It should show Armed, a $50 daily cap, and four invoices in the first tick.
+2. Point at inv-101: paid, $12, Alice Cleaning. The spent meter moves to $12.
+3. Point at inv-102: blocked, payee not on the allowlist.
+4. Point at inv-103: blocked, over the $50 per-payment cap.
+5. Point at inv-105: blocked, daily cap would be exceeded.
+6. Click Kill switch. The badge flips to Killed.
+7. Show inv-106 appear and stay unpaid because the switch is on.
+8. Open `data/audit.jsonl` (or the audit table) and show every decision is recorded.
+
+## Still for OPDE
+
+1. Register at https://tally.so/r/zEjvlg if not already.
+2. Fund a fresh Sepolia deployer if we want a live testnet tx (optional for the local demo).
+3. Publish the required write-up / demo link himself. Do not post from @OPDEnft; use @AnneChouj if a public post is required.
+4. Submit before 30 Nov 2026 19:00 Madrid.

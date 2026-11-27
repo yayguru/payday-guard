@@ -1,0 +1,8 @@
+{
+  "id": "inv-105",
+  "payee": "0x90F79bf6EB2c4f870365E785982E1f101E93b906",
+  "amount": "45.00",
+  "currency": "mUSD",
+  "due": "2026-11-30",
+  "memo": "Bookkeeping — would exceed the $50 daily cap after inv-101"
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Payday Guard</title>
+  <style>
+    :root {
+      --bg: #151310;
+      --ink: #f3eadc;
+      --muted: #b4a894;
+      --line: #3a342c;
+      --card: #1f1b16;
+      --pay: #c6d46e;
+      --block: #e28a5a;
+      --kill: #d4523e;
+      --ok: #8fbf88;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.45 "Source Serif 4", "Iowan Old Style", Georgia, serif; }
+    body { max-width: 920px; margin: 0 auto; padding: 36px 24px 80px; }
+    header { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; margin-bottom: 36px; }
+    h1 { font-size: 28px; font-weight: 600; margin: 0 0 6px; letter-spacing: -0.02em; }
+    .tag { color: var(--muted); font-size: 15px; }
+    .status {
+      font-family: "IBM Plex Mono", ui-monospace, monospace;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 8px 12px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+    }
+    .status.live { color: var(--ok); }
+    .status.halt { color: var(--kill); border-color: var(--kill); }
+    .meters { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 14px; margin-bottom: 28px; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+    .label { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+    .value { font-size: 28px; margin: 0; letter-spacing: -0.03em; }
+    .bar { height: 6px; background: #2c271f; border-radius: 99px; margin-top: 12px; overflow: hidden; }
+    .bar > span { display: block; height: 100%; background: var(--pay); }
+    .bar.hot > span { background: var(--block); }
+    menu { display: flex; gap: 10px; padding: 0; margin: 0 0 32px; }
+    button {
+      font: 600 14px/1 "IBM Plex Sans", system-ui, sans-serif;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button.danger { border-color: var(--kill); color: var(--kill); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    h2 { font-size: 13px; font-family: "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin: 28px 0 10px; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font: 11px/1 "IBM Plex Mono", ui-monospace, monospace; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+    td.mono, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
+    .pill { display: inline-block; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; }
+    .pill.pay { background: #2a3318; color: var(--pay); }
+    .pill.block, .pill.kill { background: #3a1e14; color: var(--block); }
+    .muted { color: var(--muted); }
+    .err { color: var(--kill); margin: 0 0 16px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Payday Guard</h1>
+      <p class="tag">Reads invoices. Pays only what the allowlist and the daily cap allow. One command stops everything.</p>
+    </div>
+    <div id="badge" class="status live">Loading</div>
+  </header>
+  <p id="error" class="err" hidden></p>
+  <div class="meters">
+    <div class="card">
+      <p class="label">Spent today</p>
+      <p class="value" id="spent">—</p>
+      <div class="bar" id="bar"><span style="width:0%"></span></div>
+    </div>
+    <div class="card">
+      <p class="label">Daily cap</p>
+      <p class="value" id="cap">—</p>
+    </div>
+    <div class="card">
+      <p class="label">Pending invoices</p>
+      <p class="value" id="pending">—</p>
+    </div>
+  </div>
+  <menu>
+    <button type="button" id="tick">Run tick</button>
+    <button type="button" id="kill" class="danger">Kill switch</button>
+  </menu>
+  <h2>Inbox</h2>
+  <table>
+    <thead><tr><th>Invoice</th><th>Payee</th><th>Amount</th><th>Memo</th></tr></thead>
+    <tbody id="inbox"></tbody>
+  </table>
+  <h2>Audit trail</h2>
+  <table>
+    <thead><tr><th>Time</th><th></th><th>Invoice</th><th>Detail</th></tr></thead>
+    <tbody id="audit"></tbody>
+  </table>
+  <script>
+    const $ = (id) => document.getElementById(id);
+    function money(v) { return v == null ? "—" : "$" + v; }
+    function short(addr) {
+      if (!addr) return "";
+      return addr.length > 16 ? addr.slice(0, 6) + "…" + addr.slice(-4) : addr;
+    }
+    async function refresh() {
+      const res = await fetch("/api/status");
+      if (!res.ok) throw new Error("status " + res.status);
+      const s = await res.json();
+      const killed = s.killed;
+      $("badge").textContent = killed ? "Killed" : "Armed";
+      $("badge").className = "status " + (killed ? "halt" : "live");
+      $("spent").textContent = money(s.spentTodayUsd);
+      $("cap").textContent = money(s.dailyCapUsd);
+      $("pending").textContent = s.pending.length;
+      const pct = s.dailyCap ? Math.min(100, (s.spentToday / s.dailyCap) * 100) : 0;
+      $("bar").className = "bar" + (pct >= 80 ? " hot" : "");
+      $("bar").firstElementChild.style.width = pct + "%";
+      $("kill").disabled = killed;
+      $("inbox").innerHTML = s.pending.length
+        ? s.pending.map((i) => `<tr><td class="mono">${i.id}</td><td class="mono">${short(i.payee)}</td><td class="mono">$${i.amount}</td><td class="muted">${i.memo || ""}</td></tr>`).join("")
+        : `<tr><td colspan="4" class="muted">Inbox is empty, or every invoice has already been decided.</td></tr>`;
+      $("audit").innerHTML = s.audit.length
+        ? s.audit.map((a) => `<tr>
+            <td class="mono muted">${(a.at || "").replace("T", " ").replace("Z","")}</td>
+            <td><span class="pill ${a.action}">${a.action}</span></td>
+            <td class="mono">${a.invoiceId || "—"}</td>
+            <td>${a.detail || a.reason || ""}</td>
+          </tr>`).join("")
+        : `<tr><td colspan="4" class="muted">No audit events yet. Run a tick.</td></tr>`;
+    }
+    async function post(path) {
+      $("error").hidden = true;
+      const res = await fetch(path, { method: "POST" });
+      if (!res.ok) throw new Error(path + " failed: " + res.status);
+      await refresh();
+    }
+    $("tick").addEventListener("click", () => post("/api/tick").catch(show));
+    $("kill").addEventListener("click", () => {
+      if (!confirm("Arm the kill switch? Payments stop until the owner resumes.")) return;
+      post("/api/kill").catch(show);
+    });
+    function show(err) {
+      $("error").hidden = false;
+      $("error").textContent = err.message || String(err);
+    }
+    refresh().catch(show);
+    setInterval(() => refresh().catch(() => {}), 4000);
+  </script>
+</body>
+</html>
