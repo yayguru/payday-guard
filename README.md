@@ -2,6 +2,8 @@
 
 An agent that pays incoming invoices on its own, and stops the moment a check fails.
 
+**Live demo:** https://payday-guard.merjkerm.workers.dev (hosted, simulate mode: no chain, no keys, nothing is paid; your run is kept in a cookie in your browser) · **License:** MIT
+
 It watches a mock inbox, checks every invoice against a payee allowlist and a daily cap, and pays on a local chain (or Celo Sepolia). Anything that does not pass is blocked and written to an audit log. A single `kill` command, or the button on the status page, halts every further payment.
 
 This is new code, written after the Agentware kickoff on 27 Nov 2026, 19:00 Madrid, for the 72-hour build that closes 30 Nov 2026, 19:00 Madrid.
@@ -50,6 +52,10 @@ npm run tick      # process the inbox once
 npm run watch     # status page and a ticking loop
 npm run kill      # arm the kill switch (local file, and the chain if BROADCAST=1)
 ```
+
+## Hosted demo
+
+https://payday-guard.merjkerm.workers.dev is a Cloudflare Worker (`hosted/worker.js`) that runs the same `agent/policy.js` against the sample inbox in simulate mode. It has no bindings, no secrets and `BROADCAST` is always off. Click **Run tick** (inv-101 paid, the rest blocked), **Kill switch** (inv-106 arrives), **Run tick** again (inv-106 blocked). `/api/reset` starts over. `agent/test/hosted.test.js` replays that run offline; `npm run bundle:hosted` builds the Worker file.
 
 ## Celo Sepolia
 

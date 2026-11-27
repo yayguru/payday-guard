@@ -12,7 +12,8 @@
     "tick": "node agent/tick.js",
     "watch": "node agent/server.js",
     "kill": "node agent/kill.js",
-    "demo": "bash scripts/demo.sh"
+    "demo": "bash scripts/demo.sh",
+    "bundle:hosted": "npx --yes esbuild@0.24.0 hosted/worker.js --bundle --format=esm --platform=neutral --loader:.html=text --outfile=hosted/dist/worker.js"
   },
   "dependencies": {
     "viem": "^2.21.54"

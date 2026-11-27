@@ -8,7 +8,7 @@ Discord: https://discord.gg/xfYPDZYqeh
 
 - Repo: https://github.com/yayguru/payday-guard
 - Demo (local): http://127.0.0.1:8787 after `./scripts/demo.sh`
-- Public demo URL: _not deployed yet_
+- Public demo URL: https://payday-guard.merjkerm.workers.dev (simulate mode, no chain, no keys)
 - Celo Sepolia tx / contract: _not deployed yet — needs faucet funds_
 - Video: _not recorded yet_
 - License: MIT
@@ -36,7 +36,7 @@ A Life Admin agent for a small shop. A cron tick reads a mock invoice inbox. Pol
 - Repo: https://github.com/yayguru/payday-guard
 - License: MIT
 - AGENT.md: present
-- Demo URL: local instructions in README, plus public URL once deployed
+- Demo URL: https://payday-guard.merjkerm.workers.dev
 - Video: to add
 - Team: OPDE / yayguru
 - Contact: as registered on Tally
