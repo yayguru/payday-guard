@@ -1,0 +1,62 @@
+{
+  "network": "Celo Sepolia",
+  "chainId": 11142220,
+  "rpc": "https://forno.celo-sepolia.celo-testnet.org",
+  "explorer": "https://celo-sepolia.blockscout.com",
+  "deployedAt": "2026-11-27T19:16:24Z",
+  "note": "Testnet only. This file has no private keys. The first agent tick paid inv-101 on-chain and recorded blocks for inv-102 (allowlist), inv-103 (per-payment cap) and inv-105 (daily cap). After the kill transaction, inv-106 stayed unpaid. The owner then called resume().",
+  "accounts": {
+    "owner": "0x093c0AfA09fF4715595a79770447C60C4eCFfd1C",
+    "agent": "0x1B3577f1877C31CF1eD6A8d89BA0f7Eb4Aa6F389",
+    "payeeAlice": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "payeeCarlos": "0x90F79bf6EB2c4f870365E785982E1f101E93b906"
+  },
+  "contracts": {
+    "MockUSD": {
+      "address": "0xD16a27796bd5BDf0d32913eA4e35FFC19d4b6802",
+      "tx": "0xc51c89b7ebd195175d9e8d96acf0e8b0c1adf636fd7a4aec8a73e799cefe72bf",
+      "block": 42522998
+    },
+    "PaydayGuard": {
+      "address": "0xf25978E906360A8e72db0E20A611C70763232D16",
+      "tx": "0x1152384a7fe64c17a9b375c501847e3516d79cfa4767f5cbf0b2d0a193d8a9b8",
+      "block": 42522998,
+      "dailyCapUsd": 50,
+      "maxPaymentUsd": 50
+    }
+  },
+  "transactions": {
+    "mintToGuard": {
+      "hash": "0x474f667dd5c7dca21aac7ba9b0a14e9cfd1604a2473cfe73df297bca29177b46",
+      "block": 42522999,
+      "amountMusd": "10000"
+    },
+    "allowlistAlice": {
+      "hash": "0xc803abaf9f5ddbdb5740360b752edd1c1f9096f1091f3c33f09b5f0cfb085eab",
+      "block": 42522999
+    },
+    "allowlistCarlos": {
+      "hash": "0xb3c68d006b6a586e9b3599f06508feb2ffb103e7ea2ccb39b400affb15f52391",
+      "block": 42522999
+    },
+    "fundAgent": {
+      "hash": "0x3f3bd44e69cadee0ca64b58eb9b8fe7ffed352561b9ed85bf92e8448ea05dbbe",
+      "block": 42523063,
+      "amountCelo": "0.1"
+    },
+    "payInv101": {
+      "hash": "0x800a8e667e44987fb85f7fca97ef7c1679b4012b811a378a75a464e63840dd53",
+      "block": 42523081,
+      "amountMusd": "12",
+      "payee": "Alice Cleaning"
+    },
+    "kill": {
+      "hash": "0x807f0580e4f0dabd240af6ee96d9cba8b12ac80cad937f39f53c4a103ce3013e",
+      "block": 42523106
+    },
+    "resume": {
+      "hash": "0xeecf6bf421056455ebba9300cf03630d28cdfd2c64cee97c014232b527e96e32",
+      "block": 42523121
+    }
+  }
+}

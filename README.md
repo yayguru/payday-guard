@@ -59,7 +59,15 @@ https://payday-guard.merjkerm.workers.dev is a Cloudflare Worker (`hosted/worker
 
 ## Celo Sepolia
 
-The same contracts and agent run on Celo Sepolia (chain id `11142220`, RPC `https://forno.celo-sepolia.celo-testnet.org`) once a deployer address is funded. See [SUBMIT.md](SUBMIT.md). There is no mainnet path in this repo.
+Live on Celo Sepolia (chain id `11142220`, RPC `https://forno.celo-sepolia.celo-testnet.org`). There is no mainnet path in this repo.
+
+- PaydayGuard: [`0xf25978E906360A8e72db0E20A611C70763232D16`](https://celo-sepolia.blockscout.com/address/0xf25978E906360A8e72db0E20A611C70763232D16)
+- MockUSD: [`0xD16a27796bd5BDf0d32913eA4e35FFC19d4b6802`](https://celo-sepolia.blockscout.com/address/0xD16a27796bd5BDf0d32913eA4e35FFC19d4b6802)
+- Paid inv-101 ($12 to Alice Cleaning): [`0x800a8e…40dd53`](https://celo-sepolia.blockscout.com/tx/0x800a8e667e44987fb85f7fca97ef7c1679b4012b811a378a75a464e63840dd53)
+- Kill switch: [`0x807f05…e3013e`](https://celo-sepolia.blockscout.com/tx/0x807f0580e4f0dabd240af6ee96d9cba8b12ac80cad937f39f53c4a103ce3013e)
+- Owner resume: [`0xeecf6b…e96e32`](https://celo-sepolia.blockscout.com/tx/0xeecf6bf421056455ebba9300cf03630d28cdfd2c64cee97c014232b527e96e32)
+
+Full deployment record (no keys): [deployments/celo-sepolia.json](deployments/celo-sepolia.json).
 
 ## License
 

@@ -9,7 +9,7 @@ Discord: https://discord.gg/xfYPDZYqeh
 - Repo: https://github.com/yayguru/payday-guard
 - Demo (local): http://127.0.0.1:8787 after `./scripts/demo.sh`
 - Public demo URL: https://payday-guard.merjkerm.workers.dev (simulate mode, no chain, no keys)
-- Celo Sepolia tx / contract: _not deployed yet — needs faucet funds_
+- Celo Sepolia: PaydayGuard [`0xf25978E906360A8e72db0E20A611C70763232D16`](https://celo-sepolia.blockscout.com/address/0xf25978E906360A8e72db0E20A611C70763232D16), MockUSD [`0xD16a27796bd5BDf0d32913eA4e35FFC19d4b6802`](https://celo-sepolia.blockscout.com/address/0xD16a27796bd5BDf0d32913eA4e35FFC19d4b6802). Paid inv-101 [`tx`](https://celo-sepolia.blockscout.com/tx/0x800a8e667e44987fb85f7fca97ef7c1679b4012b811a378a75a464e63840dd53). Kill [`tx`](https://celo-sepolia.blockscout.com/tx/0x807f0580e4f0dabd240af6ee96d9cba8b12ac80cad937f39f53c4a103ce3013e). Resume [`tx`](https://celo-sepolia.blockscout.com/tx/0xeecf6bf421056455ebba9300cf03630d28cdfd2c64cee97c014232b527e96e32). Record: [deployments/celo-sepolia.json](deployments/celo-sepolia.json).
 - Video: _not recorded yet_
 - License: MIT
 
@@ -41,21 +41,9 @@ A Life Admin agent for a small shop. A cron tick reads a mock invoice inbox. Pol
 - Team: OPDE / yayguru
 - Contact: as registered on Tally
 
-## Celo Sepolia deploy (blocked on funds)
+## Celo Sepolia deploy
 
-Generate a fresh owner/agent key pair locally, keep them in `.env` with `chmod 600`, and never paste the keys into chat.
-
-Then, after the owner address holds at least 0.05 CELO on Sepolia (and after any needed test stablecoin is minted by the deploy script's MockUSD):
-
-```bash
-# values stay in .env; this is the command only
-CHAIN_ID=11142220
-CHAIN_RPC_URL=https://forno.celo-sepolia.celo-testnet.org
-BROADCAST=1
-forge script script/Deploy.s.sol:Deploy --rpc-url $CHAIN_RPC_URL --broadcast --private-key "$OWNER_PRIVATE_KEY"
-```
-
-Faucet / help: check current Celo Sepolia faucet docs, or ask in the Agentware Discord. Do not use Anvil's well-known keys on Sepolia or any public network.
+Deployed 27 Nov 2026 on chain `11142220`. Addresses and transaction hashes are in [deployments/celo-sepolia.json](deployments/celo-sepolia.json) and the links section above. Do not use Anvil's well-known keys on Sepolia or any public network. There is no mainnet path in this repository. Keep owner and agent keys in a local `chmod 600` env file and never paste them into chat.
 
 ## Demo script (for a later video, English)
 
@@ -71,6 +59,6 @@ Faucet / help: check current Celo Sepolia faucet docs, or ask in the Agentware D
 ## Still for OPDE
 
 1. Register at https://tally.so/r/zEjvlg if not already.
-2. Fund a fresh Sepolia deployer if we want a live testnet tx (optional for the local demo).
+2. Celo Sepolia is live (see the links above). Optional: upload the demo video if not already attached.
 3. Publish the required write-up / demo link himself. Do not post from @OPDEnft; use @AnneChouj if a public post is required.
 4. Submit before 30 Nov 2026 19:00 Madrid.
