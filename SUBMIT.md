@@ -10,7 +10,7 @@ Discord: https://discord.gg/xfYPDZYqeh
 - Demo (local): http://127.0.0.1:8787 after `./scripts/demo.sh`
 - Public demo URL: https://payday-guard.merjkerm.workers.dev (simulate mode, no chain, no keys)
 - Celo Sepolia: PaydayGuard [`0xf25978E906360A8e72db0E20A611C70763232D16`](https://celo-sepolia.blockscout.com/address/0xf25978E906360A8e72db0E20A611C70763232D16), MockUSD [`0xD16a27796bd5BDf0d32913eA4e35FFC19d4b6802`](https://celo-sepolia.blockscout.com/address/0xD16a27796bd5BDf0d32913eA4e35FFC19d4b6802). Paid inv-101 [`tx`](https://celo-sepolia.blockscout.com/tx/0x800a8e667e44987fb85f7fca97ef7c1679b4012b811a378a75a464e63840dd53). Kill [`tx`](https://celo-sepolia.blockscout.com/tx/0x807f0580e4f0dabd240af6ee96d9cba8b12ac80cad937f39f53c4a103ce3013e). Resume [`tx`](https://celo-sepolia.blockscout.com/tx/0xeecf6bf421056455ebba9300cf03630d28cdfd2c64cee97c014232b527e96e32). Record: [deployments/celo-sepolia.json](deployments/celo-sepolia.json).
-- Video: _not recorded yet_
+- Video: https://youtu.be/ugIyn6tpyn8
 - License: MIT
 
 ## One-liner
@@ -37,7 +37,7 @@ A Life Admin agent for a small shop. A cron tick reads a mock invoice inbox. Pol
 - License: MIT
 - AGENT.md: present
 - Demo URL: https://payday-guard.merjkerm.workers.dev
-- Video: to add
+- Video: https://youtu.be/ugIyn6tpyn8
 - Team: OPDE / yayguru
 - Contact: as registered on Tally
 
@@ -59,6 +59,6 @@ Deployed 27 Nov 2026 on chain `11142220`. Addresses and transaction hashes are i
 ## Still for OPDE
 
 1. Register at https://tally.so/r/zEjvlg if not already.
-2. Celo Sepolia is live (see the links above). Optional: upload the demo video if not already attached.
+2. Celo Sepolia is live (see the links above).
 3. Publish the required write-up / demo link himself. Do not post from @OPDEnft; use @AnneChouj if a public post is required.
 4. Submit before 30 Nov 2026 19:00 Madrid.

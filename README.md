@@ -2,7 +2,7 @@
 
 An agent that pays incoming invoices on its own, and stops the moment a check fails.
 
-**Live demo:** https://payday-guard.merjkerm.workers.dev (hosted, simulate mode: no chain, no keys, nothing is paid; your run is kept in a cookie in your browser) · **License:** MIT
+**Live demo:** https://payday-guard.merjkerm.workers.dev (hosted, simulate mode: no chain, no keys, nothing is paid; your run is kept in a cookie in your browser) · **Video:** https://youtu.be/ugIyn6tpyn8 · **License:** MIT
 
 It watches a mock inbox, checks every invoice against a payee allowlist and a daily cap, and pays on a local chain (or Celo Sepolia). Anything that does not pass is blocked and written to an audit log. A single `kill` command, or the button on the status page, halts every further payment.
 
