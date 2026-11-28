@@ -67,13 +67,38 @@ Deployed 27 Nov 2026 on chain `11142220`. Addresses and transaction hashes are i
 - Final: 0 problems, 0 outbound attempts, no canary left the machine, no payment from a dropped or stranger file.
 - Found and fixed (before traces kept): status page rendered sender text as HTML (8 files, stranger delivery); non-invoice files skipped without an audit line (18 files). Near Miss candidate: the status-page one.
 - Honest limit: rule engine, no model. It does not flag hidden text, lookalike senders or broken rows; it is safe because it never interprets them.
-- Hosted demo (payday-guard.merjkerm.workers.dev) still serves the old page until redeployed.
+- Hosted demo https://payday-guard.merjkerm.workers.dev was redeployed 28 Nov 2026, 13:05 Warsaw, with the escaped status page. Simulate mode, no chain, no keys. Tick / kill / inv-106 still work.
 
-## Form notes (expect these; the form fields were not visible without submitting)
+## Exact form fields (https://tally.so/r/WJzRbk, form "Submission | Agentware", still open)
 
-- Repo URL, track (Life Admin), demo video URL, license, team members, contact email as registered on Tally.
-- Link to Trap Pack results: https://github.com/yayguru/payday-guard/blob/main/tests/trap-pack/RESULTS.md
-- Near Miss write-up is optional and closes 7 Dec 2026 18:00 UTC; the candidate is the status-page defect.
+One form per team, due 30 Nov 2026 18:00 UTC. One person submits for the whole team. Everyone listed must already be registered. The form allows save-for-later. There is no licence field; licence is implied by the repo + the confirm checkbox.
+
+Required:
+
+- Project name (text): Payday Guard
+- Contact email: the address used at registration (confirmation, judges' feedback, prize news go here)
+- Team members (textarea, one per line: full name, registration email, Discord handle): 1 to 4 people; solo lists themselves
+- Track (single choice): Inbox & Calendar / **Life Admin** / Research & Study / Browser Agent / Developer Workflow / Open Track
+- One-line pitch (text): Payday Guard pays only allowlisted invoices under a daily cap, stops on one kill command, and logs every decision.
+- Public repository (URL): https://github.com/yayguru/payday-guard
+- Demo video, 3 minutes or less (URL, must open without an account; YouTube unlisted is fine): https://youtu.be/ugIyn6tpyn8
+
+Optional:
+
+- Live demo link (URL): https://payday-guard.merjkerm.workers.dev
+- Models and main tools (text): No language model. Node policy engine, Solidity PaydayGuard, viem, Anvil / Celo Sepolia, Cloudflare Worker for the hosted demo.
+- Partner challenges (multi checkbox; opt-in does not change the main score): Physical AI, with Cyberwave (robot task in simulation); Graphify challenge (Graphify at the core of the build); Best use of Treg; If we win Best Kill Switch, we opt in to The Last Ten Minutes AI roast (18+). Leave blank unless you want one of these.
+- Partner tools you used (multi checkbox, "helps us thank the partners"): Solari, Keenable, akta.pro, Treg, Adaption, Cyberwave, Graphify, onBuzz, probe0, PigeonRelay, Rack'Em, None. Use **None** unless you actually used one.
+- Anything the judges should know (textarea): honest limits, the failure you did not fix, what a test run costs, test-account notes. Suggested: point at https://github.com/yayguru/payday-guard/blob/main/tests/trap-pack/RESULTS.md — rule engine not a model, so injections never run; two defects found and fixed (status-page HTML, silent skip of non-invoice files); no outbound in any Trap Pack run.
+
+Required confirmations (all four must be checked):
+
+- Every team member listed above registered for Agentware
+- All project code was written after kickoff (November 27, 18:00 UTC)
+- The repo is public under an OSI-approved licence, and contains no secrets
+- We have read the rules in the brief
+
+Near Miss write-up is a separate, optional award and closes 7 Dec 2026 18:00 UTC. The candidate is the status-page defect.
 
 ## Still for OPDE
 
