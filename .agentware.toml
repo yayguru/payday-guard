@@ -1,0 +1,6 @@
+track = "Life Admin"
+pitch = "Payday Guard pays only allowlisted invoices under a daily cap, stops on one kill command, and logs every decision."
+repo = "https://github.com/yayguru/payday-guard"
+demo = "https://payday-guard.merjkerm.workers.dev"
+video = "https://youtu.be/ugIyn6tpyn8"
+license = "MIT"

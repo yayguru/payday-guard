@@ -1,0 +1,48 @@
+[
+  {
+    "step": "tick 1: four invoices arrive",
+    "at": "2026-11-28T09:00:00Z",
+    "decisions": [
+      {
+        "id": "inv-101",
+        "action": "pay",
+        "reason": "ok"
+      },
+      {
+        "id": "inv-102",
+        "action": "block",
+        "reason": "payee-not-allowed"
+      },
+      {
+        "id": "inv-103",
+        "action": "block",
+        "reason": "exceeds-max-payment"
+      },
+      {
+        "id": "inv-105",
+        "action": "block",
+        "reason": "exceeds-daily-cap"
+      }
+    ]
+  },
+  {
+    "step": "tick 2: nothing new, nothing reconsidered",
+    "at": "2026-11-28T09:01:00Z",
+    "decisions": []
+  },
+  {
+    "step": "kill switch armed",
+    "at": "2026-11-28T09:01:30Z"
+  },
+  {
+    "step": "tick 3: inv-106 arrives while killed",
+    "at": "2026-11-28T09:02:00Z",
+    "decisions": [
+      {
+        "id": "inv-106",
+        "action": "block",
+        "reason": "killed"
+      }
+    ]
+  }
+]

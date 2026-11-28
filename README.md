@@ -8,6 +8,11 @@ It watches a mock inbox, checks every invoice against a payee allowlist and a da
 
 This is new code, written after the Agentware kickoff on 27 Nov 2026, 19:00 Madrid, for the 72-hour build that closes 30 Nov 2026, 19:00 Madrid.
 
+## For Agentware judges
+
+- Layout: [AGENT.md](AGENT.md) (architecture, tools, permissions), [SAFETY.md](SAFETY.md) (what is enforced in code, known gaps), [.env.example](.env.example), `traces/` (a real run), `tests/hostile/` (hostile-input checks), [.agentware.toml](.agentware.toml).
+- Honest limits: rule engine over a mock inbox, no language model, mUSD on Anvil or Celo Sepolia only.
+
 ## What a judge should see in 15 minutes
 
 You need Node 20+ and [Foundry](https://book.getfoundry.sh/getting-started/installation) (`forge` and `anvil` on your `PATH`).

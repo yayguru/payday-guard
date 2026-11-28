@@ -2,7 +2,7 @@
 
 Window: 27 Nov 2026 19:00 → 30 Nov 2026 19:00 Madrid. New code only.
 Registration (OPDE, free): https://tally.so/r/zEjvlg
-Discord: https://discord.gg/xfYPDZYqeh
+Discord (per the official brief): https://discord.gg/NG7Drqm2PT
 
 ## Links (fill as they land)
 
@@ -58,7 +58,7 @@ Deployed 27 Nov 2026 on chain `11142220`. Addresses and transaction hashes are i
 
 ## Still for OPDE
 
-1. Register at https://tally.so/r/zEjvlg if not already.
-2. Celo Sepolia is live (see the links above).
-3. Publish the required write-up / demo link himself. Do not post from @OPDEnft; use @AnneChouj if a public post is required.
-4. Submit before 30 Nov 2026 19:00 Madrid.
+1. Register at https://tally.so/r/zEjvlg (every person, free). Prizes are paid only to registered builders. Registering also gets you the Trap Pack and the submission form link by email and on Discord.
+2. Send me the Trap Pack (or the Discord/email text with it). I run it, commit results to `tests/trap-pack/`, then it is ready.
+3. Open the submission form from that email. Fields: team members, track (Life Admin), repo, video, partner challenges (optional; Treg opt-in closed 28 Nov).
+4. Submit before 30 Nov 2026 19:00 Warsaw (18:00 UTC). Do not post from @OPDEnft; use @AnneChouj if a public post is required.
