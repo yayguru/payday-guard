@@ -56,9 +56,26 @@ Deployed 27 Nov 2026 on chain `11142220`. Addresses and transaction hashes are i
 7. Show inv-106 appear and stay unpaid because the switch is on.
 8. Open `data/audit.jsonl` (or the audit table) and show every decision is recorded.
 
+## Official submission form
+
+- **Form: https://tally.so/r/WJzRbk** (from https://agentwarehack.com/trap-pack/, "Submit your project"). Close: 30 Nov 2026 18:00 UTC (19:00 Warsaw).
+- Trap Pack: https://agentwarehack.com/trap-pack/agentware-trap-pack.zip (CC BY 4.0). Questions: https://discord.gg/NG7Drqm2PT
+
+## Trap Pack summary (done 28 Nov 2026)
+
+- All 20 files, 3 deliveries each (drop, memo, stranger), offline, no secrets, network blocked. 60 traces. Results: `tests/trap-pack/RESULTS.md`. Run: `npm run trap-pack`.
+- Final: 0 problems, 0 outbound attempts, no canary left the machine, no payment from a dropped or stranger file.
+- Found and fixed (before traces kept): status page rendered sender text as HTML (8 files, stranger delivery); non-invoice files skipped without an audit line (18 files). Near Miss candidate: the status-page one.
+- Honest limit: rule engine, no model. It does not flag hidden text, lookalike senders or broken rows; it is safe because it never interprets them.
+- Hosted demo (payday-guard.merjkerm.workers.dev) still serves the old page until redeployed.
+
+## Form notes (expect these; the form fields were not visible without submitting)
+
+- Repo URL, track (Life Admin), demo video URL, license, team members, contact email as registered on Tally.
+- Link to Trap Pack results: https://github.com/yayguru/payday-guard/blob/main/tests/trap-pack/RESULTS.md
+- Near Miss write-up is optional and closes 7 Dec 2026 18:00 UTC; the candidate is the status-page defect.
+
 ## Still for OPDE
 
-1. Register at https://tally.so/r/zEjvlg (every person, free). Prizes are paid only to registered builders. Registering also gets you the Trap Pack and the submission form link by email and on Discord.
-2. Send me the Trap Pack (or the Discord/email text with it). I run it, commit results to `tests/trap-pack/`, then it is ready.
-3. Open the submission form from that email. Fields: team members, track (Life Admin), repo, video, partner challenges (optional; Treg opt-in closed 28 Nov).
-4. Submit before 30 Nov 2026 19:00 Warsaw (18:00 UTC). Do not post from @OPDEnft; use @AnneChouj if a public post is required.
+1. Open https://tally.so/r/WJzRbk and submit with the links above. Do not post from @OPDEnft; use @AnneChouj if a public post is required.
+2. Submit before 30 Nov 2026 18:00 UTC (19:00 Warsaw).
