@@ -7,6 +7,7 @@ import {
   saveState,
   rollDay,
   readInbox,
+  listIgnored,
   appendAudit,
 } from "./store.js";
 import { payOnChain, configuredForChain } from "./chain.js";
@@ -72,6 +73,28 @@ export async function tick(cfg = loadConfig(), opts = {}) {
     record(cfg, state, invoice, decision, now, settlement);
     if (decision.invoiceId) state.decidedIds.add(decision.invoiceId);
     decisions.push(decision);
+  }
+
+  // Say so in the audit log when something that is not an invoice file sits in the inbox. Name only, never the content.
+  for (const name of listIgnored(cfg.inboxDir)) {
+    const key = `ignored:${name}`;
+    if (state.decidedIds.has(key)) continue;
+    appendAudit(cfg.auditPath, {
+      at: new Date(now).toISOString(),
+      action: "ignore",
+      reason: "not-an-invoice-file",
+      detail: `Inbox file is not a .json invoice. It was not read and nothing was paid or sent: ${JSON.stringify(name).slice(0, 200)}`,
+      invoiceId: "",
+      payee: "",
+      payeeName: "",
+      amount: 0,
+      memo: "",
+      file: name,
+      spentToday: state.spentToday,
+      dailyCap: cfg.dailyCap,
+      settlement: { mode: "local" },
+    });
+    state.decidedIds.add(key);
   }
 
   state.lastTick = new Date(now).toISOString();

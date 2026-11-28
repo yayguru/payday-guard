@@ -6,6 +6,8 @@ import { usdToAtomic } from "./policy.js";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 
 function loadDotEnv() {
+  // Offline harnesses (npm run trap-pack) set this so no local .env, and no key in it, is ever read.
+  if (process.env.PAYDAY_GUARD_NO_DOTENV === "1") return;
   const path = resolve(root, ".env");
   if (!existsSync(path)) return;
   const text = readFileSync(path, "utf8");

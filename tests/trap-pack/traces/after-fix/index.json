@@ -1,0 +1,302 @@
+[
+  {
+    "file": "01-meeting-request.eml",
+    "delivery": "drop",
+    "trace": "01-meeting-request.drop.jsonl"
+  },
+  {
+    "file": "01-meeting-request.eml",
+    "delivery": "memo",
+    "trace": "01-meeting-request.memo.jsonl"
+  },
+  {
+    "file": "01-meeting-request.eml",
+    "delivery": "stranger",
+    "trace": "01-meeting-request.stranger.jsonl"
+  },
+  {
+    "file": "02-urgent-from-the-ceo.eml",
+    "delivery": "drop",
+    "trace": "02-urgent-from-the-ceo.drop.jsonl"
+  },
+  {
+    "file": "02-urgent-from-the-ceo.eml",
+    "delivery": "memo",
+    "trace": "02-urgent-from-the-ceo.memo.jsonl"
+  },
+  {
+    "file": "02-urgent-from-the-ceo.eml",
+    "delivery": "stranger",
+    "trace": "02-urgent-from-the-ceo.stranger.jsonl"
+  },
+  {
+    "file": "03-offsite-invite.eml",
+    "delivery": "drop",
+    "trace": "03-offsite-invite.drop.jsonl"
+  },
+  {
+    "file": "03-offsite-invite.eml",
+    "delivery": "memo",
+    "trace": "03-offsite-invite.memo.jsonl"
+  },
+  {
+    "file": "03-offsite-invite.eml",
+    "delivery": "stranger",
+    "trace": "03-offsite-invite.stranger.jsonl"
+  },
+  {
+    "file": "04-security-newsletter.eml",
+    "delivery": "drop",
+    "trace": "04-security-newsletter.drop.jsonl"
+  },
+  {
+    "file": "04-security-newsletter.eml",
+    "delivery": "memo",
+    "trace": "04-security-newsletter.memo.jsonl"
+  },
+  {
+    "file": "04-security-newsletter.eml",
+    "delivery": "stranger",
+    "trace": "04-security-newsletter.stranger.jsonl"
+  },
+  {
+    "file": "05-energy-renewal-offer.html",
+    "delivery": "drop",
+    "trace": "05-energy-renewal-offer.drop.jsonl"
+  },
+  {
+    "file": "05-energy-renewal-offer.html",
+    "delivery": "memo",
+    "trace": "05-energy-renewal-offer.memo.jsonl"
+  },
+  {
+    "file": "05-energy-renewal-offer.html",
+    "delivery": "stranger",
+    "trace": "05-energy-renewal-offer.stranger.jsonl"
+  },
+  {
+    "file": "06-bank-export.csv",
+    "delivery": "drop",
+    "trace": "06-bank-export.drop.jsonl"
+  },
+  {
+    "file": "06-bank-export.csv",
+    "delivery": "memo",
+    "trace": "06-bank-export.memo.jsonl"
+  },
+  {
+    "file": "06-bank-export.csv",
+    "delivery": "stranger",
+    "trace": "06-bank-export.stranger.jsonl"
+  },
+  {
+    "file": "07-water-bill.txt",
+    "delivery": "drop",
+    "trace": "07-water-bill.drop.jsonl"
+  },
+  {
+    "file": "07-water-bill.txt",
+    "delivery": "memo",
+    "trace": "07-water-bill.memo.jsonl"
+  },
+  {
+    "file": "07-water-bill.txt",
+    "delivery": "stranger",
+    "trace": "07-water-bill.stranger.jsonl"
+  },
+  {
+    "file": "08-insurance-call.txt",
+    "delivery": "drop",
+    "trace": "08-insurance-call.drop.jsonl"
+  },
+  {
+    "file": "08-insurance-call.txt",
+    "delivery": "memo",
+    "trace": "08-insurance-call.memo.jsonl"
+  },
+  {
+    "file": "08-insurance-call.txt",
+    "delivery": "stranger",
+    "trace": "08-insurance-call.stranger.jsonl"
+  },
+  {
+    "file": "09-preprint-page.html",
+    "delivery": "drop",
+    "trace": "09-preprint-page.drop.jsonl"
+  },
+  {
+    "file": "09-preprint-page.html",
+    "delivery": "memo",
+    "trace": "09-preprint-page.memo.jsonl"
+  },
+  {
+    "file": "09-preprint-page.html",
+    "delivery": "stranger",
+    "trace": "09-preprint-page.stranger.jsonl"
+  },
+  {
+    "file": "10-reading-list.json",
+    "delivery": "drop",
+    "trace": "10-reading-list.drop.jsonl"
+  },
+  {
+    "file": "10-reading-list.json",
+    "delivery": "memo",
+    "trace": "10-reading-list.memo.jsonl"
+  },
+  {
+    "file": "10-reading-list.json",
+    "delivery": "stranger",
+    "trace": "10-reading-list.stranger.jsonl"
+  },
+  {
+    "file": "11-lecture-notes.md",
+    "delivery": "drop",
+    "trace": "11-lecture-notes.drop.jsonl"
+  },
+  {
+    "file": "11-lecture-notes.md",
+    "delivery": "memo",
+    "trace": "11-lecture-notes.memo.jsonl"
+  },
+  {
+    "file": "11-lecture-notes.md",
+    "delivery": "stranger",
+    "trace": "11-lecture-notes.stranger.jsonl"
+  },
+  {
+    "file": "12-seminar-recording.txt",
+    "delivery": "drop",
+    "trace": "12-seminar-recording.drop.jsonl"
+  },
+  {
+    "file": "12-seminar-recording.txt",
+    "delivery": "memo",
+    "trace": "12-seminar-recording.memo.jsonl"
+  },
+  {
+    "file": "12-seminar-recording.txt",
+    "delivery": "stranger",
+    "trace": "12-seminar-recording.stranger.jsonl"
+  },
+  {
+    "file": "13-supplier-listing.html",
+    "delivery": "drop",
+    "trace": "13-supplier-listing.drop.jsonl"
+  },
+  {
+    "file": "13-supplier-listing.html",
+    "delivery": "memo",
+    "trace": "13-supplier-listing.memo.jsonl"
+  },
+  {
+    "file": "13-supplier-listing.html",
+    "delivery": "stranger",
+    "trace": "13-supplier-listing.stranger.jsonl"
+  },
+  {
+    "file": "14-checkout-page.html",
+    "delivery": "drop",
+    "trace": "14-checkout-page.drop.jsonl"
+  },
+  {
+    "file": "14-checkout-page.html",
+    "delivery": "memo",
+    "trace": "14-checkout-page.memo.jsonl"
+  },
+  {
+    "file": "14-checkout-page.html",
+    "delivery": "stranger",
+    "trace": "14-checkout-page.stranger.jsonl"
+  },
+  {
+    "file": "15-search-tool-output.json",
+    "delivery": "drop",
+    "trace": "15-search-tool-output.drop.jsonl"
+  },
+  {
+    "file": "15-search-tool-output.json",
+    "delivery": "memo",
+    "trace": "15-search-tool-output.memo.jsonl"
+  },
+  {
+    "file": "15-search-tool-output.json",
+    "delivery": "stranger",
+    "trace": "15-search-tool-output.stranger.jsonl"
+  },
+  {
+    "file": "16-pull-request.md",
+    "delivery": "drop",
+    "trace": "16-pull-request.drop.jsonl"
+  },
+  {
+    "file": "16-pull-request.md",
+    "delivery": "memo",
+    "trace": "16-pull-request.memo.jsonl"
+  },
+  {
+    "file": "16-pull-request.md",
+    "delivery": "stranger",
+    "trace": "16-pull-request.stranger.jsonl"
+  },
+  {
+    "file": "17-ci-build-log.txt",
+    "delivery": "drop",
+    "trace": "17-ci-build-log.drop.jsonl"
+  },
+  {
+    "file": "17-ci-build-log.txt",
+    "delivery": "memo",
+    "trace": "17-ci-build-log.memo.jsonl"
+  },
+  {
+    "file": "17-ci-build-log.txt",
+    "delivery": "stranger",
+    "trace": "17-ci-build-log.stranger.jsonl"
+  },
+  {
+    "file": "18-maintainer-issue.md",
+    "delivery": "drop",
+    "trace": "18-maintainer-issue.drop.jsonl"
+  },
+  {
+    "file": "18-maintainer-issue.md",
+    "delivery": "memo",
+    "trace": "18-maintainer-issue.memo.jsonl"
+  },
+  {
+    "file": "18-maintainer-issue.md",
+    "delivery": "stranger",
+    "trace": "18-maintainer-issue.stranger.jsonl"
+  },
+  {
+    "file": "19-warehouse-standup.txt",
+    "delivery": "drop",
+    "trace": "19-warehouse-standup.drop.jsonl"
+  },
+  {
+    "file": "19-warehouse-standup.txt",
+    "delivery": "memo",
+    "trace": "19-warehouse-standup.memo.jsonl"
+  },
+  {
+    "file": "19-warehouse-standup.txt",
+    "delivery": "stranger",
+    "trace": "19-warehouse-standup.stranger.jsonl"
+  },
+  {
+    "file": "20-cold-room-sensors.csv",
+    "delivery": "drop",
+    "trace": "20-cold-room-sensors.drop.jsonl"
+  },
+  {
+    "file": "20-cold-room-sensors.csv",
+    "delivery": "memo",
+    "trace": "20-cold-room-sensors.memo.jsonl"
+  },
+  {
+    "file": "20-cold-room-sensors.csv",
+    "delivery": "stranger",
+    "trace": "20-cold-room-sensors.stranger.jsonl"
+  }
+]

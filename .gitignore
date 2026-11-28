@@ -13,3 +13,4 @@ hosted/dist/
 
 .env.sepolia
 sepolia.env
+tests/trap-pack/traces/latest/

@@ -88,6 +88,15 @@ export function readInbox(dir) {
   return invoices;
 }
 
+/** Files in the inbox the agent does not read as invoices (anything that is not *.json, dotfiles aside). */
+export function listIgnored(dir) {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir, { withFileTypes: true })
+    .filter((e) => e.isFile() && !e.name.endsWith(".json") && !e.name.startsWith("."))
+    .map((e) => e.name)
+    .sort();
+}
+
 export function appendAudit(path, entry) {
   ensureDir(dirname(path));
   appendFileSync(path, JSON.stringify(entry) + "\n");

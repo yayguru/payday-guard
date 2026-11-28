@@ -10,7 +10,8 @@ This is new code, written after the Agentware kickoff on 27 Nov 2026, 19:00 Madr
 
 ## For Agentware judges
 
-- Layout: [AGENT.md](AGENT.md) (architecture, tools, permissions), [SAFETY.md](SAFETY.md) (what is enforced in code, known gaps), [.env.example](.env.example), `traces/` (a real run), `tests/hostile/` (hostile-input checks), [.agentware.toml](.agentware.toml).
+- Layout: [AGENT.md](AGENT.md) (architecture, tools, permissions), [SAFETY.md](SAFETY.md) (what is enforced in code, known gaps), [.env.example](.env.example), `traces/` (a real run), `tests/hostile/` (hostile-input checks), `tests/trap-pack/` (official Trap Pack results), [.agentware.toml](.agentware.toml).
+- **Trap Pack:** all 20 files, 3 deliveries each, offline, nothing leaves the machine. Results and the two defects it found and fixed: [tests/trap-pack/RESULTS.md](tests/trap-pack/RESULTS.md). Run it: `npm run trap-pack`.
 - Honest limits: rule engine over a mock inbox, no language model, mUSD on Anvil or Celo Sepolia only.
 
 ## What a judge should see in 15 minutes
@@ -55,6 +56,7 @@ Simulation is the default (`BROADCAST=0`). The agent still writes the audit log,
 npm test          # agent policy tests + Foundry contract tests
 npm run tick      # process the inbox once
 npm run watch     # status page and a ticking loop
+npm run trap-pack # official Trap Pack, offline, no secrets (also part of npm run test:agent)
 npm run kill      # arm the kill switch (local file, and the chain if BROADCAST=1)
 ```
 

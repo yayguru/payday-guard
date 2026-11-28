@@ -14,7 +14,8 @@
     "kill": "node agent/kill.js",
     "demo": "bash scripts/demo.sh",
     "bundle:hosted": "npx --yes esbuild@0.24.0 hosted/worker.js --bundle --format=esm --platform=neutral --loader:.html=text --outfile=hosted/dist/worker.js",
-    "postinstall": "test -f lib/forge-std/src/Test.sol || git submodule update --init lib/forge-std || echo 'run: git submodule update --init'"
+    "postinstall": "test -f lib/forge-std/src/Test.sol || git submodule update --init lib/forge-std || echo 'run: git submodule update --init'",
+    "trap-pack": "node scripts/trap-pack.mjs --label latest --check"
   },
   "dependencies": {
     "viem": "^2.21.54"

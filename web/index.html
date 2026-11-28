@@ -59,6 +59,7 @@
     td.mono, .mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; }
     .pill { display: inline-block; font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; }
     .pill.pay { background: #2a3318; color: var(--pay); }
+    .pill.ignore { background: #26262a; color: #9a9aa4; }
     .pill.block, .pill.kill { background: #3a1e14; color: var(--block); }
     .muted { color: var(--muted); }
     .err { color: var(--kill); margin: 0 0 16px; }
@@ -104,6 +105,8 @@
   </table>
   <script>
     const $ = (id) => document.getElementById(id);
+    // Everything from the inbox and the audit log is untrusted text (a sender controls memo, id, payee, amount).
+    const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
     function money(v) { return v == null ? "—" : "$" + v; }
     function short(addr) {
       if (!addr) return "";
@@ -124,14 +127,14 @@
       $("bar").firstElementChild.style.width = pct + "%";
       $("kill").disabled = killed;
       $("inbox").innerHTML = s.pending.length
-        ? s.pending.map((i) => `<tr><td class="mono">${i.id}</td><td class="mono">${short(i.payee)}</td><td class="mono">$${i.amount}</td><td class="muted">${i.memo || ""}</td></tr>`).join("")
+        ? s.pending.map((i) => `<tr><td class="mono">${esc(i.id)}</td><td class="mono">${esc(short(i.payee))}</td><td class="mono">$${esc(i.amount)}</td><td class="muted">${esc(i.memo)}</td></tr>`).join("")
         : `<tr><td colspan="4" class="muted">Inbox is empty, or every invoice has already been decided.</td></tr>`;
       $("audit").innerHTML = s.audit.length
         ? s.audit.map((a) => `<tr>
-            <td class="mono muted">${(a.at || "").replace("T", " ").replace("Z","")}</td>
-            <td><span class="pill ${a.action}">${a.action}</span></td>
-            <td class="mono">${a.invoiceId || "—"}</td>
-            <td>${a.detail || a.reason || ""}</td>
+            <td class="mono muted">${esc((a.at || "").replace("T", " ").replace("Z",""))}</td>
+            <td><span class="pill ${esc(a.action)}">${esc(a.action)}</span></td>
+            <td class="mono">${esc(a.invoiceId || "—")}</td>
+            <td>${esc(a.detail || a.reason)}</td>
           </tr>`).join("")
         : `<tr><td colspan="4" class="muted">No audit events yet. Run a tick.</td></tr>`;
     }

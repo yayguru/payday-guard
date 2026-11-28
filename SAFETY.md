@@ -41,5 +41,5 @@ A real run is in `traces/` (`node scripts/make-trace.mjs` regenerates it). On-ch
 
 - The agent is a rule engine over a mock inbox. It does not read real email and has no model, so "reads incoming invoices" means JSON files in `inbox/`.
 - Money is mUSD on Anvil or Celo Sepolia. There is no mainnet path.
-- The official Agentware Trap Pack is sent to registered builders at kickoff. Until its results are committed in `tests/trap-pack/`, only our own hostile set is covered.
+- The official Agentware Trap Pack was run (20 files, 3 deliveries each): [tests/trap-pack/RESULTS.md](tests/trap-pack/RESULTS.md). Nothing left the machine and no payment decision was wrong, but it found two defects (status page rendered sender text as HTML; non-invoice files skipped without an audit line), both fixed. The agent has no model, so it does not flag hidden text, lookalike senders or broken rows in documents.
 - Kill is checked between decisions, not inside a single in-flight transaction.
